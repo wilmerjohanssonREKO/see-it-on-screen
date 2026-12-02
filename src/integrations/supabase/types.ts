@@ -540,6 +540,7 @@ export type Database = {
           cv_file_path: string | null
           deactivated_at: string | null
           email: string
+          email_only_available: boolean
           full_name: string
           graduation_year: number | null
           id: string
@@ -567,6 +568,7 @@ export type Database = {
           cv_file_path?: string | null
           deactivated_at?: string | null
           email?: string
+          email_only_available?: boolean
           full_name?: string
           graduation_year?: number | null
           id: string
@@ -593,6 +595,7 @@ export type Database = {
           cv_file_path?: string | null
           deactivated_at?: string | null
           email?: string
+          email_only_available?: boolean
           full_name?: string
           graduation_year?: number | null
           id?: string

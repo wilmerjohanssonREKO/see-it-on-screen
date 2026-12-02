@@ -40,6 +40,7 @@ export const substituteContactSchema = z.object({
   school_name: z.string().trim().max(120),
   graduation_year: z.number().int().min(1970).max(2100).nullable(),
   availability: z.string().trim().max(1000),
+  email_only_available: z.boolean().default(false),
 });
 export const teacherRegistrationSchema = z.object({
   fullName: nameField,

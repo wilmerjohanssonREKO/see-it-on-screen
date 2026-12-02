@@ -8,13 +8,12 @@ import { useAuth, useIsAdmin, useMySchoolId, useProfile } from "@/hooks/useAuth"
 import { SubstituteAvatar } from "@/components/SubstituteAvatar";
 import { clearPrivateCache } from "@/lib/auth-cache";
 import { toast } from "sonner";
+import logo from "@/assets/reko_logo_header.png.asset.json";
 
 export function Brand({ className = "" }: { className?: string }) {
   return (
     <Link to="/" className={`inline-flex items-center ${className}`}>
-      <span className="rounded-xl bg-primary px-3.5 py-1.5 font-display text-lg font-extrabold tracking-tight text-primary-foreground shadow-soft">
-        REK<span className="text-signature">O</span> UF
-      </span>
+      <img src={logo.url} alt="REKO UF" width={1620} height={830} className="h-12 w-auto rounded-button shadow-soft" />
     </Link>
   );
 }

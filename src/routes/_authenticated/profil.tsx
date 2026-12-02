@@ -1,3 +1,5 @@
+import { AvailabilityWeek } from "@/components/AvailabilityWeek";
+import { defaultWeek, formatWeek, parseWeek, type DaySlot } from "@/lib/availability";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { saveProfileContact } from "@/lib/contact.functions";
@@ -21,7 +23,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { BACKGROUND_LABELS, SUBJECTS } from "@/lib/subjects";
 
 export const Route = createFileRoute("/_authenticated/profil")({
@@ -128,6 +129,13 @@ function ProfilPage() {
     setAvatarBusy(false);
   }
 
+  const [week, setWeek] = useState<DaySlot[]>(defaultWeek);
+  const [emailOnlyAvailable, setEmailOnlyAvailable] = useState(false);
+  useEffect(() => {
+    setWeek(parseWeek(profile?.availability));
+    setEmailOnlyAvailable(profile?.email_only_available ?? false);
+  }, [profile?.availability, profile?.email_only_available]);
+
   useEffect(() => {
     if (profile?.subjects) setSubjects(profile.subjects);
   }, [profile?.subjects]);
@@ -142,7 +150,8 @@ function ProfilPage() {
       phone: String(fd.get("phone") ?? ""),
       school_name: String(fd.get("school_name") ?? ""),
       graduation_year: year ? Number(year) : null,
-      availability: String(fd.get("availability") ?? ""),
+      availability: formatWeek(week),
+      email_only_available: emailOnlyAvailable,
       subjects,
     };
     const parsed = schoolId
@@ -350,15 +359,13 @@ function ProfilPage() {
 
               {!schoolId && (
                 <div className="grid gap-2">
-                  <Label htmlFor="availability">Tillgänglighet</Label>
-                  <Textarea
-                    id="availability"
-                    name="availability"
-                    rows={3}
-                    maxLength={1000}
-                    defaultValue={profile?.availability ?? ""}
-                    placeholder="T.ex. Mån–ons hela dagar, tors efter kl 13"
-                  />
+                  <Label>Tillgänglighet</Label>
+                  <p className="text-sm text-muted-foreground">Bocka i dagarna och dra reglaget för de tider du kan jobba.</p>
+                  <AvailabilityWeek value={week} onChange={setWeek} />
+                  <label className="mt-2 flex items-start gap-2 text-sm">
+                    <Checkbox checked={emailOnlyAvailable} onCheckedChange={(v) => setEmailOnlyAvailable(v === true)} className="mt-0.5" />
+                    Skicka bara mejl om uppdrag som ligger inom mina tillgängliga tider
+                  </label>
                 </div>
               )}
 
