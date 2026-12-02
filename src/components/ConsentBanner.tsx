@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -9,6 +10,7 @@ import { toast } from "sonner";
  * att godkännas — rutan ligger kvar tills profiles.consent_at är satt.
  */
 export function ConsentBanner({ userId }: { userId: string }) {
+  const queryClient = useQueryClient();
   const [needsConsent, setNeedsConsent] = useState(false);
   const [saving, setSaving] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -42,6 +44,7 @@ export function ConsentBanner({ userId }: { userId: string }) {
       toast.error("Kunde inte spara. Försök igen.");
       return;
     }
+    await queryClient.invalidateQueries({ queryKey: ["profile", userId] });
     setNeedsConsent(false);
   };
 

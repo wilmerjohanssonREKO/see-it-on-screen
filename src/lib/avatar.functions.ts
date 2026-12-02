@@ -1,13 +1,13 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { isOwnedPrivatePath } from "./private-files";
+import { hasFileSharingConsent, isOwnedPrivatePath } from "./private-files";
 import { mapConcurrent } from "./batch-loader";
 
 /**
  * Returns 5-minute signed URLs for substitute profile pictures.
  * Access is checked server-side with can_view_substitute(): the substitute
- * themselves, admin, or a school/teacher with an active application or booking. Others need consent (avatar_consent_at).
+ * themselves, admin, or a school/teacher with an active application or booking. School access requires the accepted privacy policy (consent_at).
  */
 export const getAvatarUrls = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -26,10 +26,10 @@ export const getAvatarUrls = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: profiles } = await supabaseAdmin
       .from("profiles")
-      .select("id, avatar_path, avatar_consent_at")
+      .select("id, avatar_path, consent_at")
       .in("id", allowed);
     await mapConcurrent(profiles ?? [], 5, async (p) => {
-      const consentOk = p.id === context.userId || !!p.avatar_consent_at;
+      const consentOk = p.id === context.userId || hasFileSharingConsent(p);
       if (!p.avatar_path || !consentOk || !isOwnedPrivatePath(p.avatar_path, p.id)) {
         result[p.id] = null;
         return;

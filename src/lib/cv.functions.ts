@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { isOwnedPrivatePath } from "./private-files";
+import { hasFileSharingConsent, isOwnedPrivatePath } from "./private-files";
 
 /**
  * Returns a 60-second signed URL for a substitute's CV.
@@ -10,7 +10,7 @@ import { isOwnedPrivatePath } from "./private-files";
  *  - admin
  *  - school/teacher accounts whose school has an assignment the substitute
  *    is notified about or assigned to
- * The CV must exist and the substitute must have consented (cv_consent_at).
+ * The CV must exist and the substitute must have accepted the privacy policy (consent_at).
  */
 export const getCvSignedUrl = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -35,8 +35,8 @@ export const getCvSignedUrl = createServerFn({ method: "POST" })
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: profile } = await supabaseAdmin.from("profiles")
-      .select("cv_file_path, cv_consent_at").eq("id", targetId).maybeSingle();
-    if (!profile?.cv_file_path || !profile.cv_consent_at) throw new Error("Vikarien har inte laddat upp något CV");
+      .select("cv_file_path, consent_at").eq("id", targetId).maybeSingle();
+    if (!profile?.cv_file_path || !hasFileSharingConsent(profile)) throw new Error("Vikarien har inte laddat upp något CV");
     if (!isOwnedPrivatePath(profile.cv_file_path, targetId)) throw new Error("Kunde inte öppna CV:t");
     const { data: signed, error } = await supabaseAdmin.storage
       .from("cvs")

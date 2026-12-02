@@ -27,7 +27,7 @@ const sections: { title: string; body: string[] }[] = [
   {
     title: "Vilka uppgifter vi sparar",
     body: [
-      "Namn, mejladress och telefonnummer. Som vikarie även adress, ämnen, tillgänglighet, dina intresseanmälningar och ditt CV om du laddar upp det. Hemadressen visas inte för skolor.",
+      "Namn, mejladress och telefonnummer. Som vikarie även adress, ämnen, tillgänglighet, dina intresseanmälningar samt ditt CV och din profilbild om du laddar upp dem. Hemadressen visas inte för skolor.",
       "Vi sparar inte ditt utdrag ur belastningsregistret. Du visar upp originalet och vi noterar bara att det är kontrollerat och när.",
       "Skolor och lärare: skolans namn, kontaktperson, kontaktuppgifter och adress.",
       "Du måste vara 18 år eller äldre för att bli vikarie.",
@@ -38,13 +38,13 @@ const sections: { title: string; body: string[] }[] = [
     body: [
       "Uppgifterna behövs för att tjänsten ska fungera — att matcha vikariebehov med vikarier (avtal, artikel 6.1 b i dataskyddsförordningen).",
       "Användningsloggen sparas för att förbättra tjänsten (berättigat intresse, artikel 6.1 f). Den är pseudonymiserad och innehåller aldrig namn, mejl, telefonnummer eller postnummer.",
-      "Ditt CV delas bara med skolor du anmält dig till eller fått uppdrag hos, och bara om du har samtyckt. Samtycket kan du ta tillbaka genom att ta bort ditt CV.",
+      "När du skapar ett vikariekonto och godkänner integritetspolicyn samtycker du till att skolor du anmält intresse till eller fått uppdrag hos kan läsa ditt uppladdade CV och se din uppladdade profilbild (samtycke, artikel 6.1 a i dataskyddsförordningen). Uppladdning är frivillig. Du kan när som helst ta tillbaka delningen genom att ta bort CV:t eller bilden från din profil.",
     ],
   },
   {
     title: "Vem som får del av uppgifterna",
     body: [
-      "Skolor får granska behöriga sökandes namn, profil och CV inför val av vikarie. Hemadressen delas inte. Tillgång till privata filer kräver även vikariens samtycke.",
+      "Skolor får granska behöriga sökandes namn, profil, profilbild och CV inför val av vikarie. Hemadressen delas inte. Skolan ser bara CV och profilbild om vikarien laddat upp dem och godkänt integritetspolicyn.",
       "Vi använder Lovable och Supabase för webbplats, inloggning, databas och privat fillagring samt en mejltjänst för kontomeddelanden och bokningsbesked. Kontakta oss för uppgifter om personuppgiftsbiträden och lagringsplats. Avstånd används inte för att filtrera vikarieuppdrag.",
     ],
   },

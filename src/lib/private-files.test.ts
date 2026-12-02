@@ -1,6 +1,20 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { isOwnedPrivatePath } from "./private-files";
+import { hasFileSharingConsent, isOwnedPrivatePath } from "./private-files";
+
+describe("Delning av CV och profilbild kräver godkänd integritetspolicy", () => {
+  it("tillåter delning när policyn är godkänd", () => {
+    assert.equal(hasFileSharingConsent({ consent_at: "2026-12-02T08:00:00Z" }), true);
+  });
+  it("blockerar delning utan policygodkännande även om gamla samtycken finns", () => {
+    const legacyConsents = {
+      consent_at: null,
+      cv_consent_at: "2026-01-01T08:00:00Z",
+      avatar_consent_at: "2026-01-01T08:00:00Z",
+    };
+    assert.equal(hasFileSharingConsent(legacyConsents), false);
+  });
+});
 
 describe("Privata filer tillhör profilens ägare", () => {
   const owner = "11111111-1111-4111-8111-111111111111";

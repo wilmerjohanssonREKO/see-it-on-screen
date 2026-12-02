@@ -307,7 +307,7 @@ function AuthPage() {
                   />
                   <span>Jag är 18 år eller äldre</span>
                 </label>
-                <PolicyCheckbox />
+                <PolicyCheckbox includeFileConsent />
               </>
             )}
             <Button type="submit" disabled={!hydrated || busy}>

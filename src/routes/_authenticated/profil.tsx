@@ -52,10 +52,8 @@ function ProfilPage() {
 
   const [subjects, setSubjects] = useState<string[]>([]);
   const [saving, setSaving] = useState(false);
-  const [cvConsent, setCvConsent] = useState(false);
   const [cvBusy, setCvBusy] = useState(false);
   const getCvUrl = useServerFn(getCvSignedUrl);
-  const [avatarConsent, setAvatarConsent] = useState(false);
   const [avatarBusy, setAvatarBusy] = useState(false);
   const avatarInput = useRef<HTMLInputElement>(null);
   const cvInput = useRef<HTMLInputElement>(null);
@@ -81,8 +79,8 @@ function ProfilPage() {
       toast.error("Bilden får vara max 2 MB");
       return;
     }
-    if (!profile?.avatar_consent_at && !avatarConsent) {
-      toast.error("Du måste samtycka innan du laddar upp en bild");
+    if (!profile?.consent_at) {
+      toast.error("Godkänn integritetspolicyn innan du laddar upp en bild");
       return;
     }
     setAvatarBusy(true);
@@ -95,10 +93,7 @@ function ProfilPage() {
     }
     const { error: saveError } = await supabase
       .from("profiles")
-      .update({
-        avatar_path: path,
-        ...(profile?.avatar_consent_at ? {} : { avatar_consent_at: new Date().toISOString() }),
-      })
+      .update({ avatar_path: path })
       .eq("id", userId);
     if (saveError) {
       await supabase.storage.from("avatars").remove([path]);
@@ -124,11 +119,10 @@ function ProfilPage() {
     }
     const { error } = await supabase
       .from("profiles")
-      .update({ avatar_path: null, avatar_consent_at: null })
+      .update({ avatar_path: null })
       .eq("id", userId);
     if (error) toast.error("Kunde inte ta bort bilden");
     else toast.success("Profilbilden är borttagen");
-    setAvatarConsent(false);
     qc.invalidateQueries({ queryKey: ["profile"] });
     qc.invalidateQueries({ queryKey: ["avatar", userId] });
     setAvatarBusy(false);
@@ -182,8 +176,8 @@ function ProfilPage() {
       toast.error("Filen får vara max 5 MB");
       return;
     }
-    if (!profile?.cv_consent_at && !cvConsent) {
-      toast.error("Du måste samtycka innan du laddar upp ditt CV");
+    if (!profile?.consent_at) {
+      toast.error("Godkänn integritetspolicyn innan du laddar upp ditt CV");
       return;
     }
     setCvBusy(true);
@@ -196,10 +190,7 @@ function ProfilPage() {
     }
     const { error: saveError } = await supabase
       .from("profiles")
-      .update({
-        cv_file_path: path,
-        ...(profile?.cv_consent_at ? {} : { cv_consent_at: new Date().toISOString() }),
-      })
+      .update({ cv_file_path: path })
       .eq("id", userId);
     if (saveError) {
       await supabase.storage.from("cvs").remove([path]);
@@ -224,11 +215,10 @@ function ProfilPage() {
     }
     const { error } = await supabase
       .from("profiles")
-      .update({ cv_file_path: null, cv_consent_at: null })
+      .update({ cv_file_path: null })
       .eq("id", userId);
     if (error) toast.error("Kunde inte ta bort CV:t");
     else toast.success("CV:t är borttaget");
-    setCvConsent(false);
     qc.invalidateQueries({ queryKey: ["profile"] });
     setCvBusy(false);
   }
@@ -409,12 +399,6 @@ function ProfilPage() {
                 <SubstituteAvatar id={userId} name={profile?.full_name} className="h-20 w-20 text-xl" />
                 <p className="text-sm">{profile?.avatar_path ? <strong>Bild uppladdad</strong> : "Ingen bild uppladdad"}</p>
               </div>
-              {!profile?.avatar_consent_at && (
-                <label htmlFor="avatar-consent" className="flex min-h-11 items-start gap-2 text-sm">
-                  <Checkbox id="avatar-consent" checked={avatarConsent} onCheckedChange={(v) => setAvatarConsent(v === true)} />
-                  Jag samtycker till att skolor jag anmäler mig till kan se min bild.
-                </label>
-              )}
               <div className="flex flex-wrap gap-2">
                 <input
                   id="avatarfile"
@@ -424,7 +408,7 @@ function ProfilPage() {
                   className="hidden"
                   onChange={handleAvatarUpload}
                 />
-                <Button type="button" variant="outline" onClick={() => avatarInput.current?.click()} disabled={avatarBusy || (!profile?.avatar_consent_at && !avatarConsent)}>
+                <Button type="button" variant="outline" onClick={() => avatarInput.current?.click()} disabled={avatarBusy || !profile?.consent_at}>
                     <Upload className="h-4 w-4" />
                     {avatarBusy ? "Laddar upp…" : profile?.avatar_path ? "Byt bild" : "Ladda upp bild"}
                 </Button>
@@ -451,22 +435,11 @@ function ProfilPage() {
               {profile?.cv_file_path ? (
                 <>
                   <strong>CV uppladdat</strong>
-                  {profile.cv_consent_at ? " · samtycke givet" : ""}
                 </>
               ) : (
                 "Inget CV uppladdat"
               )}
             </p>
-            {!profile?.cv_consent_at && (
-              <label htmlFor="cv-consent" className="flex min-h-11 items-start gap-2 text-sm">
-                <Checkbox
-                  id="cv-consent"
-                  checked={cvConsent}
-                  onCheckedChange={(v) => setCvConsent(v === true)}
-                />
-                Jag samtycker till att skolor jag anmäler mig till kan läsa mitt CV.
-              </label>
-            )}
             <div className="flex flex-wrap gap-2">
               <input
                 id="cvfile"
@@ -480,7 +453,7 @@ function ProfilPage() {
                 type="button"
                 onClick={() => cvInput.current?.click()}
                 variant="outline"
-                disabled={cvBusy || (!profile?.cv_consent_at && !cvConsent)}
+                disabled={cvBusy || !profile?.consent_at}
               >
                   <Upload className="h-4 w-4" />
                   {cvBusy
