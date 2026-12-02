@@ -23,6 +23,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           last_error?: string | null
@@ -49,6 +50,7 @@ export type Database = {
           substitute_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assignment_id: string
           created_at?: string
@@ -93,6 +95,7 @@ export type Database = {
           created_at: string
           substitute_id: string
         }
+        ComputedFields: never
         Insert: {
           assignment_id: string
           created_at?: string
@@ -140,6 +143,7 @@ export type Database = {
           status: Database["public"]["Enums"]["assignment_status"]
           subject: string
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string | null
           assigned_substitute_id?: string | null
@@ -210,6 +214,7 @@ export type Database = {
           x: number | null
           y: number | null
         }
+        ComputedFields: never
         Insert: {
           device: string
           element?: string | null
@@ -253,6 +258,7 @@ export type Database = {
           resolved_by: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           affected_substitute_id?: string | null
           assignment_id: string
@@ -313,7 +319,7 @@ export type Database = {
           last_error: string | null
           lock_token: string | null
           locked_at: string | null
-          payload: Json
+          payload: NonNullable<Json>
           recipient: string
           recipient_kind: string
           school_id: string
@@ -323,6 +329,7 @@ export type Database = {
           test_snapshot: boolean
           version: number
         }
+        ComputedFields: never
         Insert: {
           assignment_id?: string | null
           attempts?: number
@@ -334,7 +341,7 @@ export type Database = {
           last_error?: string | null
           lock_token?: string | null
           locked_at?: string | null
-          payload: Json
+          payload: NonNullable<Json>
           recipient: string
           recipient_kind: string
           school_id: string
@@ -355,7 +362,7 @@ export type Database = {
           last_error?: string | null
           lock_token?: string | null
           locked_at?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
           recipient?: string
           recipient_kind?: string
           school_id?: string
@@ -387,16 +394,17 @@ export type Database = {
           assignment_id: string | null
           event_type: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           occurred_at: string
           school_id: string | null
           substitute_ref: string | null
         }
+        ComputedFields: never
         Insert: {
           assignment_id?: string | null
           event_type: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           occurred_at?: string
           school_id?: string | null
           substitute_ref?: string | null
@@ -405,7 +413,7 @@ export type Database = {
           assignment_id?: string | null
           event_type?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           occurred_at?: string
           school_id?: string | null
           substitute_ref?: string | null
@@ -422,6 +430,7 @@ export type Database = {
           score: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -455,6 +464,7 @@ export type Database = {
           id: boolean
           secret: string
         }
+        ComputedFields: never
         Insert: {
           id?: boolean
           secret: string
@@ -474,6 +484,7 @@ export type Database = {
           id: string
           substitute_id: string
         }
+        ComputedFields: never
         Insert: {
           assignment_id: string
           created_at?: string
@@ -541,6 +552,7 @@ export type Database = {
           street_address: string | null
           subjects: string[]
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean
           availability?: string | null
@@ -604,6 +616,7 @@ export type Database = {
           score: number
           substitute_id: string
         }
+        ComputedFields: never
         Insert: {
           assignment_id?: string | null
           comment?: string | null
@@ -648,16 +661,17 @@ export type Database = {
         Row: {
           assignment_id: string | null
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           outbox_id: string | null
           recipient: string
           template: string
         }
+        ComputedFields: never
         Insert: {
           assignment_id?: string | null
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           outbox_id?: string | null
           recipient: string
@@ -666,7 +680,7 @@ export type Database = {
         Update: {
           assignment_id?: string | null
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           outbox_id?: string | null
           recipient?: string
@@ -689,6 +703,7 @@ export type Database = {
           school_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           code_hash: string
           salt: string
@@ -725,6 +740,7 @@ export type Database = {
           school_id: string
           token_hash: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           accepted_by?: string | null
@@ -768,6 +784,7 @@ export type Database = {
           school_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           member_type?: string
@@ -800,6 +817,7 @@ export type Database = {
           score: number
           substitute_id: string
         }
+        ComputedFields: never
         Insert: {
           assignment_id: string
           comment?: string | null
@@ -853,6 +871,7 @@ export type Database = {
           id: string
           school_name: string
         }
+        ComputedFields: never
         Insert: {
           contact_email?: string | null
           contact_person: string
@@ -890,6 +909,7 @@ export type Database = {
           postal_code: string | null
           street_address: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           contact_person?: string | null
@@ -927,6 +947,7 @@ export type Database = {
           id: string
           ip: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -947,6 +968,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -978,6 +1000,7 @@ export type Database = {
           subject: string | null
           viewed_count: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "assignments_school_id_fkey"
@@ -995,7 +1018,7 @@ export type Database = {
         Returns: string
       }
       admin_assignment_metrics: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           accepted_count: number | null
           assignment_id: string | null
@@ -1149,7 +1172,7 @@ export type Database = {
         }[]
       }
       admin_event_log: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           assignment_id: string
           event_type: string
@@ -1207,7 +1230,7 @@ export type Database = {
       }
       admin_retry_email: { Args: { p_id: string }; Returns: undefined }
       admin_school_rating_summaries: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           rating_avg: number
           rating_count: number
@@ -1266,7 +1289,7 @@ export type Database = {
           last_error: string | null
           lock_token: string | null
           locked_at: string | null
-          payload: Json
+          payload: NonNullable<Json>
           recipient: string
           recipient_kind: string
           school_id: string
@@ -1283,7 +1306,7 @@ export type Database = {
           isSetofReturn: true
         }
       }
-      claim_first_admin: { Args: never; Returns: boolean }
+      claim_first_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       create_and_publish_assignment: {
         Args: {
           p_compensation: string
@@ -1336,7 +1359,7 @@ export type Database = {
           school_name: string
         }[]
       }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       log_assignment_view: {
         Args: { p_assignment_id: string }
         Returns: undefined
@@ -1352,7 +1375,7 @@ export type Database = {
         Returns: undefined
       }
       my_cancellation_requests: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           assignment_date: string
           assignment_id: string
@@ -1366,18 +1389,18 @@ export type Database = {
         }[]
       }
       my_rating_summary: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           avg_score: number
           rating_count: number
         }[]
       }
-      my_school_id: { Args: never; Returns: string }
+      my_school_id: { Args: Record<PropertyKey, never>; Returns: string }
       notify_matching: { Args: { p_assignment_id: string }; Returns: number }
       profile_active: { Args: { p_user: string }; Returns: boolean }
       publish_assignment: { Args: { p_assignment_id: string }; Returns: number }
-      purge_old_event_log: { Args: never; Returns: number }
-      purge_sandbox_data: { Args: never; Returns: number }
+      purge_old_event_log: { Args: Record<PropertyKey, never>; Returns: number }
+      purge_sandbox_data: { Args: Record<PropertyKey, never>; Returns: number }
       rate_school: {
         Args: { p_assignment_id: string; p_comment: string; p_score: number }
         Returns: undefined
@@ -1418,7 +1441,7 @@ export type Database = {
         }[]
       }
       school_assignments: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           assignment_date: string
           compensation: string
@@ -1466,9 +1489,12 @@ export type Database = {
         Args: { p_assignment_id: string; p_substitute_id: string }
         Returns: string
       }
-      set_profile_consent: { Args: never; Returns: undefined }
+      set_profile_consent: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       substitute_assignments: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           assigned_to_me: boolean
           assignment_date: string

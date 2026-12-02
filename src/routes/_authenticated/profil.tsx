@@ -13,6 +13,7 @@ import { RatingSummary } from "@/components/StarRating";
 
 import { supabase } from "@/integrations/supabase/client";
 import { AppHeader } from "@/components/AppHeader";
+import { ChangeEmailCard } from "@/components/ChangeEmailCard";
 import { useAuth, useProfile, useMySchoolId } from "@/hooks/useAuth";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -501,6 +502,7 @@ function ProfilPage() {
             </div>
           </CardContent>
         </Card>
+        <ChangeEmailCard />
       </main>
     </div>
   );
