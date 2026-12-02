@@ -24,7 +24,7 @@
 - [x] Godkänn lösenord som uppfyller checklistan och visa specifik svensk varning för första saknade kravet.
 - [x] Visa checklistan först vid ifyllning och dölj den när samtliga krav är uppfyllda.
 - [ ] Kontrollera faktisk leveranshändelse för e-postbekräftelse till Morris adress — väntar på godkännande att publicera mejlkopplingen.
-- [ ] Samla CV- och profilbildsgodkännandet i integritetspolicyn vid kontoskapande och ta bort kryssrutorna från profilen.
+- [x] Samla CV- och profilbildsgodkännandet i integritetspolicyn vid kontoskapande och ta bort kryssrutorna från profilen.
 
 ## Krävs inför drift — inte markerat klart av kodtester
 
