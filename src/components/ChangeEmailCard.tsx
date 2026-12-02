@@ -17,15 +17,15 @@ export function ChangeEmailCard() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const parsed = z.string().trim().toLowerCase().email().safeParse(email);
-    if (!parsed.success) return toast.error("Ange en giltig e-postadress.");
-    if (parsed.data === current.toLowerCase()) return toast.error("Det är redan din e-postadress.");
+    if (!parsed.success) { toast.error("Ange en giltig e-postadress."); return; }
+    if (parsed.data === current.toLowerCase()) { toast.error("Det är redan din e-postadress."); return; }
     setBusy(true);
     const { error } = await supabase.auth.updateUser(
       { email: parsed.data },
       { emailRedirectTo: new URL("/profil", window.location.origin).href },
     );
     setBusy(false);
-    if (error) return toast.error("Kunde inte byta e-postadress. Försök igen.");
+    if (error) { toast.error("Kunde inte byta e-postadress. Försök igen."); return; }
     setEmail("");
     toast.success("Bekräftelsemejl skickat. Klicka på länken i mejlet för att slutföra bytet.");
   }
