@@ -17,6 +17,7 @@ import { Route as BekraftaEpostRouteImport } from './routes/bekrafta-epost'
 import { Route as InbjudanRouteImport } from './routes/inbjudan'
 import { Route as IntegritetspolicyRouteImport } from './routes/integritetspolicy'
 import { Route as KontaktRouteImport } from './routes/kontakt'
+import { Route as OmOssRouteImport } from './routes/om-oss'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedFeedbackRouteImport } from './routes/_authenticated/feedback'
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
@@ -66,6 +67,11 @@ const IntegritetspolicyRoute = IntegritetspolicyRouteImport.update({
 const KontaktRoute = KontaktRouteImport.update({
   id: '/kontakt',
   path: '/kontakt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OmOssRoute = OmOssRouteImport.update({
+  id: '/om-oss',
+  path: '/om-oss',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
@@ -133,6 +139,7 @@ export interface FileRoutesByFullPath {
   '/inbjudan': typeof InbjudanRoute
   '/integritetspolicy': typeof IntegritetspolicyRoute
   '/kontakt': typeof KontaktRoute
+  '/om-oss': typeof OmOssRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/feedback': typeof AuthenticatedFeedbackRoute
   '/profil': typeof AuthenticatedProfilRoute
@@ -153,6 +160,7 @@ export interface FileRoutesByTo {
   '/inbjudan': typeof InbjudanRoute
   '/integritetspolicy': typeof IntegritetspolicyRoute
   '/kontakt': typeof KontaktRoute
+  '/om-oss': typeof OmOssRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/feedback': typeof AuthenticatedFeedbackRoute
   '/profil': typeof AuthenticatedProfilRoute
@@ -175,6 +183,7 @@ export interface FileRoutesById {
   '/inbjudan': typeof InbjudanRoute
   '/integritetspolicy': typeof IntegritetspolicyRoute
   '/kontakt': typeof KontaktRoute
+  '/om-oss': typeof OmOssRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/feedback': typeof AuthenticatedFeedbackRoute
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
@@ -197,6 +206,7 @@ export interface FileRouteTypes {
     | '/inbjudan'
     | '/integritetspolicy'
     | '/kontakt'
+    | '/om-oss'
     | '/admin'
     | '/feedback'
     | '/profil'
@@ -217,6 +227,7 @@ export interface FileRouteTypes {
     | '/inbjudan'
     | '/integritetspolicy'
     | '/kontakt'
+    | '/om-oss'
     | '/admin'
     | '/feedback'
     | '/profil'
@@ -238,6 +249,7 @@ export interface FileRouteTypes {
     | '/inbjudan'
     | '/integritetspolicy'
     | '/kontakt'
+    | '/om-oss'
     | '/_authenticated/admin'
     | '/_authenticated/feedback'
     | '/_authenticated/profil'
@@ -260,6 +272,7 @@ export interface RootRouteChildren {
   InbjudanRoute: typeof InbjudanRoute
   IntegritetspolicyRoute: typeof IntegritetspolicyRoute
   KontaktRoute: typeof KontaktRoute
+  OmOssRoute: typeof OmOssRoute
   LarareRegistreraRoute: typeof LarareRegistreraRoute
   ApiCronOutboxRoute: typeof ApiCronOutboxRoute
   ApiPublicJobsOutboxRoute: typeof ApiPublicJobsOutboxRoute
@@ -324,6 +337,13 @@ declare module '@tanstack/react-router' {
       path: '/kontakt'
       fullPath: '/kontakt'
       preLoaderRoute: typeof KontaktRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/om-oss': {
+      id: '/om-oss'
+      path: '/om-oss'
+      fullPath: '/om-oss'
+      preLoaderRoute: typeof OmOssRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin': {
@@ -434,6 +454,7 @@ const rootRouteChildren: RootRouteChildren = {
   InbjudanRoute: InbjudanRoute,
   IntegritetspolicyRoute: IntegritetspolicyRoute,
   KontaktRoute: KontaktRoute,
+  OmOssRoute: OmOssRoute,
   LarareRegistreraRoute: LarareRegistreraRoute,
   ApiCronOutboxRoute: ApiCronOutboxRoute,
   ApiPublicJobsOutboxRoute: ApiPublicJobsOutboxRoute,
