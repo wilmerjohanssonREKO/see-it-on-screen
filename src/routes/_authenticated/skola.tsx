@@ -170,7 +170,7 @@ function SchoolPage() {
           {schoolQuery.isError && <QueryError retry={() => { void schoolQuery.refetch(); }} message="Kunde inte hämta skolans uppgifter." />}
         </div>
 
-        <Card className="shadow-soft">
+        <Card id="nytt-vikariebehov" className="scroll-mt-24 shadow-soft">
           <CardHeader>
             <CardTitle>Nytt vikariebehov</CardTitle>
             <CardDescription>Vikarier anmäler intresse. Ni granskar profiler och väljer vem som får uppdraget.</CardDescription>

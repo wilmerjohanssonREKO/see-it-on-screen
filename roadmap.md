@@ -16,6 +16,9 @@
 
 ## Pågående / nya önskemål
 
+- [x] Rollanpassad startsida för vikarier och skolor/lärare; bevara utloggad startsida.
+- [x] Kontrollera rekommendationer och sortering med automatiska tester; mobil/dator med verkligt vikarieinlogg och simulerade pass/skoluppgifter.
+
 - [x] Schema för vikarier: närmast kommande uppdrag först, avslutade därefter (senast först).
 - [x] Betyg ska stå bland övrig information hos vikarier och skolor i admin, inte som en separat sektion längst ned.
 - [x] Separata fält för förnamn och efternamn vid vikarie- och lärarregistrering.
