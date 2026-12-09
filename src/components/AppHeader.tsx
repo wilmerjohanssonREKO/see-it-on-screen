@@ -82,6 +82,13 @@ export function AppHeader() {
               >
                 Feedback
               </Link>
+              <Link
+                to="/om-oss"
+                className="rounded-button px-3 py-2 font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                activeProps={{ className: "bg-secondary text-foreground" }}
+              >
+                Om oss
+              </Link>
               {isAdmin && (
                 <Link
                   to="/admin"
@@ -139,6 +146,7 @@ export function AppHeader() {
         }}>
           {!schoolId && <Link to="/profil" className={navClass} onClick={() => setMenuOpen(false)} activeProps={{ className: "bg-secondary text-foreground" }}>Min profil</Link>}
           <Link to="/feedback" className={navClass} onClick={() => setMenuOpen(false)} activeProps={{ className: "bg-secondary text-foreground" }}>Feedback</Link>
+          <Link to="/om-oss" className={navClass} onClick={() => setMenuOpen(false)} activeProps={{ className: "bg-secondary text-foreground" }}>Om oss</Link>
           {isAdmin && <Link to="/admin" className={navClass} onClick={() => setMenuOpen(false)} activeProps={{ className: "bg-secondary text-foreground" }}>Admin</Link>}
           <Button variant="ghost" className="min-h-11 justify-start" onClick={signOut}><LogOut className="h-4 w-4" /> Logga ut</Button>
         </nav>
